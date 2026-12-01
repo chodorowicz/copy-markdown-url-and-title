@@ -16,6 +16,9 @@
 // script version 1.1
 
 const systemEvents = Application("System Events");
+// The script reads the frontmost app, so the launcher must hide before it runs.
+// Raycast does this in `silent` mode; in Tinycast, turn off "Show output",
+// otherwise Tinycast stays frontmost and nothing gets copied.
 const frontProcess = systemEvents.processes.whose({ frontmost: true })[0];
 const appName = frontProcess.displayedName();
 const app = Application.currentApplication();
